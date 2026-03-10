@@ -1,0 +1,13 @@
+[
+    {
+        "first_name": "Shiva",
+        "last_name": "Linga",
+        "age": 30,
+        "specialization": "Cardiology",
+        "symptoms": "I have a headache",
+        "pathOfReportFile": "/Users/satishkumarjaina/Documents/PlayWright Workspace/Batch_8_30_to_9_30AM/testdata/sample.pdf",
+        "doctorName": "Dr. Aarav",
+        "dateVal": "2026-11-10",
+        "timeVal": "10:00 AM"
+    }
+]

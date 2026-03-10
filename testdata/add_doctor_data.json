@@ -1,0 +1,9 @@
+[
+    {
+        "doctor_name": "Dr.Shiva",
+        "doctor_specialazation": "Cardiology",
+        "doctor_location": "Mumbai",
+        "doctor_email": "shiva@gmail.com",
+        "doctor_phone": 9876543210
+    }
+]
