@@ -1,8 +1,9 @@
 import { Page } from '@playwright/test'
-import { LoginPageClass } from '../pages/loginpage.js'
-import { AdminPageClass } from '../pages/adminpage.js'
-import { PatientsPageClass } from '../pages/patientspage.js'
-import { DoctorPageClass } from '../pages/doctorpage.js'
+import { LoginPageClass } from './loginpage.js'
+import { AdminPageClass } from './adminpage.js'
+import { PatientsPageClass } from './patientspage.js'
+import { DoctorPageClass } from './doctorpage.js'
+import { pageLogger } from '../utils/logger.js'
 
 export class PageObjecManagerClass {
     private readonly page
@@ -36,6 +37,7 @@ export class PageObjecManagerClass {
     }
 
     public async logout(): Promise<void> {
+        pageLogger.info('Logout clicked (page object manager)')
         await this.page.getByRole('button', { name: 'Logout' }).click()
     }
 }

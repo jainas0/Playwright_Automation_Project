@@ -1,4 +1,5 @@
 import { Page, Locator } from '@playwright/test'
+import { pageLogger } from '../utils/logger.js'
 
 export class PatientsPageClass{
     private readonly page
@@ -33,12 +34,12 @@ export class PatientsPageClass{
         this.timeEle = this.page.locator("//select[@id='appointment-time']") 
         this.allCheckBoxes = this.page.locator("//input[@type='checkbox']")
         this.book_appointmentEle = this.page.locator("//button[@id='booking-submit-button']")
-
         this.searchDoctorEle = this.page.locator("//button[@id='search-tab-button']")
         this.viewProfile = this.page.getByRole("button", { name: "View Profile" })
     }
 
     public async bookAppointmentFunc(first_name_value: string, last_name_value: string, ageValue: number, specialazationValue: string, symptomsVal: string, pathOfReportFile: string, doctorName: string, dateVal: string, timeVal: string){
+        pageLogger.info(`Booking appointment: ${first_name_value} ${last_name_value} with ${doctorName} on ${dateVal}`)
         await this.locationPopupEle.click()
         await this.first_nameEle.fill(first_name_value)
         await this.last_nameEle.fill(last_name_value)
@@ -56,19 +57,21 @@ export class PatientsPageClass{
         }
         await this.page.waitForTimeout(500)
         await this.book_appointmentEle.click()
+        pageLogger.info('Appointment booking submitted')
     }
 
     public async doctorProfile(): Promise<string>{
+        pageLogger.info('Opening doctor profile (new tab)')
         await this.searchDoctorEle.click()
-        const context = this.page.context()
+
         const [newPage] = await Promise.all([
-            context.waitForEvent('page'),              // Wait for the new tab to be created
-            this.page.getByText('Open Link').click(),  // The action that opens the tab
+            this.page.context().waitForEvent('page'),  // Wait for the new tab to be created
+            this.viewProfile.first().click(),                  // The action that opens the new tab
         ])
-        await this.viewProfile.click()
 
         await newPage.waitForLoadState()
         const newTabUrl = newPage.url()
+        pageLogger.info(`Doctor profile opened: ${newTabUrl}`)
         return newTabUrl
     }
 }

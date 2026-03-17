@@ -1,4 +1,5 @@
 import { Page, Locator } from "@playwright/test"
+import { pageLogger } from '../utils/logger.js'
 
 export class AdminPageClass {
     private readonly page
@@ -28,6 +29,7 @@ export class AdminPageClass {
     }
 
     public async addADoctor(docName: string, docspecialization: string, docLocation: string, docEmail: string, docPhone: number){
+        pageLogger.info(`Adding doctor: ${docName} (${docEmail})`)
         await this.plusAddDoctorEle.click()
         await this.nameEle.fill(docName)
         await this.specializationEle.selectOption(docspecialization)
@@ -36,9 +38,11 @@ export class AdminPageClass {
         await this.phoneEle.fill(docPhone.toString())
         await this.page.waitForTimeout(500)
         await this.addDoctorEle.click()
+        pageLogger.info('Doctor add form submitted')
     }
 
     public async deleteDoctor(docName: string, docEmail: string){
+        pageLogger.info(`Deleting doctor: ${docName} (${docEmail})`)
         await this.searchEle.fill(docName)
         const rows = this.page.locator("//tbody/tr")
         const rowCount = await rows.count()
@@ -53,12 +57,15 @@ export class AdminPageClass {
                     await dialog.accept(docName)
                 })
                 await row.getByRole("button", { name: "Delete" }).click()
+                pageLogger.info('Doctor delete confirmed')
                 return
             }
         }
+        pageLogger.warn(`Doctor not found for delete: ${docName} (${docEmail})`)
     }
 
     public async logout(){
+        pageLogger.info('Admin logout')
         await this.logoutEle.click()
     }
 }

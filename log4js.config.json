@@ -1,0 +1,51 @@
+{
+  "appenders": {
+    "console": {
+      "type": "console",
+      "layout": {
+        "type": "pattern",
+        "pattern": "%d{ISO8601} [%p] %c - %m"
+      }
+    },
+    "file": {
+      "type": "file",
+      "filename": "test-results/logs/playwright.log",
+      "maxLogSize": 5242880,
+      "backups": 5,
+      "layout": {
+        "type": "pattern",
+        "pattern": "%d{ISO8601} [%p] %c - %m"
+      }
+    },
+    "fileErrors": {
+      "type": "file",
+      "filename": "test-results/logs/errors.log",
+      "layout": {
+        "type": "pattern",
+        "pattern": "%d{ISO8601} [%p] %c - %m"
+      }
+    }
+  },
+  "categories": {
+    "default": {
+      "appenders": ["console", "file"],
+      "level": "info"
+    },
+    "tests": {
+      "appenders": ["console", "file"],
+      "level": "info"
+    },
+    "pages": {
+      "appenders": ["console", "file"],
+      "level": "info"
+    },
+    "fixtures": {
+      "appenders": ["console", "file"],
+      "level": "info"
+    },
+    "errors": {
+      "appenders": ["console", "file", "fileErrors"],
+      "level": "error"
+    }
+  }
+}

@@ -1,4 +1,5 @@
 import { Page } from "@playwright/test"
+import { pageLogger } from '../utils/logger.js'
 
 export class DoctorPageClass {
     private readonly page: Page
@@ -18,6 +19,7 @@ export class DoctorPageClass {
     }
 
     public async dragAndDropPatient(){
+        pageLogger.info('Drag and drop patient to prescription')
         await this.outPatientsEle.click()
         await this.firstPatientEle.click()
         await this.page.waitForTimeout(500)
@@ -28,5 +30,6 @@ export class DoctorPageClass {
           }
         await this.page.waitForTimeout(500)
         await this.submitBtnEle.click()
+        pageLogger.info('Prescription submitted')
     }
 }
